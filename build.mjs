@@ -226,7 +226,7 @@ async function bouwAfbeeldingen() {
   }
   await maakIconen(join("images", "logo.png"));
   // Deelafbeelding voor WhatsApp, Facebook e.d. (1200x630, JPG wordt overal ondersteund).
-  await sharp(join("images", "rick-tap-wide.jpg"))
+  await sharp(join("images", "rick-tap-hero.jpg"))
     .resize({ width: OG_BEELD.breedte, height: OG_BEELD.hoogte, fit: "cover", position: "attention" })
     .jpeg({ quality: 82, mozjpeg: true })
     .toFile(join(UIT, OG_BEELD.pad));
