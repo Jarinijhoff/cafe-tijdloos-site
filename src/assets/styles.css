@@ -460,3 +460,51 @@ button.foot-link {
 }
 [data-view="desktop"]:has(.hero-home) > header.kop-vast::before { opacity: 0; }
 [data-view="desktop"] .hero-home { margin-top: -82px; min-height: 100svh !important; }
+
+/* Gemarkeerde woorden in koppen: metallic goud zoals in het logo. Zonder
+   ondersteuning voor background-clip blijft het gewoon effen goud. */
+.goud { color: #E0B33F; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .goud {
+    background: linear-gradient(176deg, #FFF0B3 0%, #F5CF5C 22%, #E0A92A 46%, #B9801A 62%, #E9BC45 80%, #FBE08A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 1px rgba(10, 6, 2, 0.55));
+  }
+}
+
+/* Contactformulier op groen (contactpagina, desktop) */
+.op-groen .veld-fout,
+.op-groen .form-bevestiging.is-fout { color: #FFC4B3; }
+.op-groen input.is-fout,
+.op-groen select.is-fout,
+.op-groen textarea.is-fout { border-color: #FF9E85 !important; }
+.op-groen .form-bevestiging { color: #F1E8D6; }
+.op-groen .form-privacy { color: #DCE9E2; }
+.op-groen .form-privacy a { color: #F1E8D6; }
+.op-groen .form-privacy a:hover { color: #E0B33F; }
+.op-groen .fc-dark:focus { border-color: #E0B33F !important; }
+.op-groen .fc-dark:focus-visible { outline-color: #E0B33F; }
+
+/* Homepage mobiel: de bovenste balk ligt doorzichtig over de foto, met een
+   zacht donker verloop zodat logo, badge en menuknop leesbaar blijven. */
+[data-view="mobile"]:has(.hero-mobiel) .kop-mobiel { position: absolute !important; top: 0; left: 0; right: 0; }
+[data-view="mobile"]:has(.hero-mobiel) .kop-mobiel-balk {
+  position: relative;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+}
+[data-view="mobile"]:has(.hero-mobiel) .kop-mobiel-balk::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #100B06D9 0%, #100B0680 50%, #100B0600 100%);
+}
+[data-view="mobile"]:has(.hero-mobiel) .kop-mobiel-balk > * { position: relative; }
+/* Met het menu open krijgt de balk weer een vaste achtergrond */
+[data-view="mobile"]:has(.hero-mobiel) .kop-mobiel:has([aria-expanded="true"]) .kop-mobiel-balk { background: #1E1409 !important; }
+[data-view="mobile"] .hero-mobiel { min-height: max(720px, 100svh) !important; }
