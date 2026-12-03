@@ -524,3 +524,20 @@ button.foot-link {
   background: linear-gradient(180deg, #FAE08E 0%, #EDC04A 38%, #D9A42A 70%, #C08A1C 100%) !important;
   box-shadow: inset 0 1px 0 rgba(255, 248, 210, 0.75), inset 0 -2px 0 rgba(110, 70, 8, 0.35);
 }
+
+/* Footer: vier kolommen, rustige labels, NextUp-credit onderaan */
+.voet-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 48px; }
+@media (max-width: 1060px) { .voet-grid { grid-template-columns: 1fr 1fr; } }
+.voet-kol { display: flex; flex-direction: column; gap: 9px; font-family: Archivo, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; color: #D7C8AC; }
+.voet-kol .foot-link { align-self: start; }
+.voet-kop { margin: 0 0 8px; font-family: Archivo, sans-serif; font-size: 14px; font-weight: 700; color: #A8977B; }
+.voet-mobiel .voet-kol { font-size: 15px; }
+.voet-mobiel .voet-kop { font-size: 13px; }
+.voet-onder { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 26px; border-top: 1px solid #3B2612; font-family: Archivo, sans-serif; font-size: 14px; font-weight: 500; color: #958160; }
+.voet-mobiel .voet-onder { font-size: 13px; padding-top: 18px; }
+.voet-onder p { margin: 0; }
+.voet-onder a { color: #D7C8AC; text-decoration: underline; text-underline-offset: 3px; }
+.voet-onder a:hover { color: #E0B33F; }
+
+/* Mobiele footer: onder elkaar, Snel naar in twee kolommen */
+.voet-mobiel .voet-onder { flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 22px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }

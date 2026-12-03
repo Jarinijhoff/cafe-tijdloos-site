@@ -54,52 +54,46 @@
 {{desktop}}
   </main>
 
-  <footer style="background:#1E1409;border-top:2px solid #3B2612;padding:72px 32px 36px">
-    <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:44px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px">
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <img src="images/logo.png" alt="Café Tijdloos" style="height:56px;width:auto;display:block;align-self:start" />
-          <p style="margin:0;max-width:34ch;font-family:Archivo,sans-serif;font-weight:500;font-size:16px;line-height:1.6;color:#A8977B">De gezelligste kroeg van Oudenbosch. Een oud bruin café in een nieuw jasje.</p>
+  <footer class="voet" style="background:#1E1409;border-top:2px solid #3B2612;padding:72px 32px 32px">
+    <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+      <div class="voet-grid">
+        <div class="voet-kol" style="gap:18px">
+          <img src="images/logo.png" alt="Café Tijdloos" style="height:60px;width:auto;display:block;align-self:start" />
+          <p style="margin:0;max-width:30ch;color:#A8977B">De gezelligste kroeg van Oudenbosch. Een oud bruin café in een nieuw jasje.</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <span style="font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#958160">Menu</span>
-          <a class="foot-link" data-nav="home" href="index.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Home</a>
-          <a class="foot-link" data-nav="kroeg" href="onze-kroeg.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Onze kroeg</a>
-          <a class="foot-link" data-nav="feesten" href="feesten.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Feesten</a>
-          <a class="foot-link" data-nav="spel" href="biljart-darten.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Biljart &amp; darten</a>
-          <a class="foot-link" data-nav="zaal" href="zaal.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Zaal</a>
-          <a class="foot-link" data-nav="fotos" href="fotos.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Foto's</a>
-          <!--als kaart--><a class="foot-link" data-nav="kaart" href="kaart.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Kaart</a><!--/als-->
-          <a class="foot-link" data-nav="contact" href="contact.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">Contact</a>
+        <div class="voet-kol">
+          <p class="voet-kop">Adres</p>
+          <a class="foot-link" href="{{route}}" target="_blank" rel="noopener noreferrer">{{bedrijf.adres.straat}}</a>
+          <span>{{bedrijf.adres.postcode}} {{bedrijf.adres.plaats}}</span>
+          <p class="voet-kop" style="margin-top:14px">Openingstijden</p>
+          <!--zonder tijden--><span>Zeven dagen per week open.<br />Actuele tijden op Facebook.</span><!--/zonder-->
+          <!--als tijden--><span>{{tijden.tekst}}</span><!--/als-->
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <span style="font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#958160">Adres</span>
-          <a class="foot-link" href="{{route}}" target="_blank" rel="noopener noreferrer" style="font-family:Newsreader,Georgia,serif;font-size:18px;border-bottom:1px solid #4B3118;align-self:start">{{bedrijf.adres.straat}}</a>
-          <p style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:16px;line-height:1.6;color:#A8977B">{{bedrijf.adres.postcode}} {{bedrijf.adres.plaats}}<br />Café · Biljart · Zaal</p>
-          <!--als bedrijf.telefoon--><a class="foot-link" href="{{tel}}" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">{{bedrijf.telefoon}}</a><!--/als-->
-          <!--als bedrijf.email--><a class="foot-link" href="{{mailto}}" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:18px">{{bedrijf.email}}</a><!--/als-->
-          <span style="font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#958160;margin-top:10px">Openingstijden</span>
-          <!--zonder tijden--><p style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:16px;line-height:1.6;color:#A8977B">Zeven dagen per week open.<br />Actuele tijden op Facebook.</p><!--/zonder-->
-          <!--als tijden--><p style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:16px;line-height:1.6;color:#A8977B">{{tijden.tekst}}</p><!--/als-->
+        <div class="voet-kol">
+          <p class="voet-kop">Contact</p>
+          <!--als bedrijf.telefoon--><a class="foot-link" href="{{tel}}">{{bedrijf.telefoon}}</a><!--/als-->
+          <!--als bedrijf.email--><a class="foot-link" href="{{mailto}}" style="overflow-wrap:anywhere">{{bedrijf.email}}</a><!--/als-->
+          <p class="voet-kop" style="margin-top:14px">Volg ons</p>
+          <span><a class="foot-link" href="{{bedrijf.social.instagram}}" target="_blank" rel="noopener noreferrer">Instagram</a> · <a class="foot-link" href="{{bedrijf.social.facebook}}" target="_blank" rel="noopener noreferrer">Facebook</a></span>
         </div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:26px;border-top:1px solid #3B2612">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-family:Archivo,sans-serif;font-weight:500;font-size:14px">
-          <p style="margin:0;color:#958160">© {{jaar}} Café Tijdloos</p>
-          <a class="foot-link foot-klein" data-nav="privacy" href="privacyverklaring.html">Privacyverklaring</a>
-          <a class="foot-link foot-klein" data-nav="cookies" href="cookieverklaring.html">Cookieverklaring</a>
+        <div class="voet-kol">
+          <p class="voet-kop">Snel naar</p>
+          <a class="foot-link" data-nav="home" href="index.html">Home</a>
+          <a class="foot-link" data-nav="kroeg" href="onze-kroeg.html">Onze kroeg</a>
+          <a class="foot-link" data-nav="feesten" href="feesten.html">Feesten</a>
+          <a class="foot-link" data-nav="spel" href="biljart-darten.html">Biljart &amp; darten</a>
+          <a class="foot-link" data-nav="zaal" href="zaal.html">Zaal</a>
+          <a class="foot-link" data-nav="fotos" href="fotos.html">Foto's</a>
+          <!--als kaart--><a class="foot-link" data-nav="kaart" href="kaart.html">Kaart</a><!--/als-->
+          <a class="foot-link" data-nav="contact" href="contact.html">Contact</a>
+          <a class="foot-link" data-nav="privacy" href="privacyverklaring.html" style="margin-top:14px">Privacyverklaring</a>
+          <a class="foot-link" data-nav="cookies" href="cookieverklaring.html">Cookieverklaring</a>
           <!--als cookies--><button type="button" class="foot-link foot-klein" data-cookie-instellingen>Cookie-instellingen</button><!--/als-->
         </div>
-        <div style="display:flex;align-items:center;gap:26px">
-          <a class="foot-link" href="{{bedrijf.social.instagram}}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-size:14px;font-weight:600">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>
-            {{bedrijf.social.instagramNaam}}
-          </a>
-          <a class="foot-link" href="{{bedrijf.social.facebook}}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-size:14px;font-weight:600">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 9.5V7.8c0-.8.2-1.2 1.3-1.2h1.5V3.6h-2.6c-2.9 0-4 1.6-4 4.1v1.8H8.6V13h2.1v8h3.8v-8h2.4l.4-3.5h-2.8z"></path></svg>
-            Café Tijdloos
-          </a>
-        </div>
+      </div>
+      <div class="voet-onder">
+        <p>© {{jaar}} · Café Tijdloos</p>
+        <p>Website door <a href="https://nextupsolutions.nl" target="_blank" rel="noopener">NextUp</a></p>
       </div>
     </div>
   </footer>
@@ -140,47 +134,46 @@
 {{mobile}}
     </main>
 
-    <footer style="padding:32px 20px 24px;background:#1E1409;border-top:2px solid #3B2612;display:flex;flex-direction:column;gap:24px">
-      <img src="images/logo.png" alt="Café Tijdloos" style="height:44px;width:auto;display:block;align-self:start" />
-      <p style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:15px;line-height:1.6;color:#A8977B">De gezelligste kroeg van Oudenbosch. Een oud bruin café in een nieuw jasje.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#958160">Menu</span>
-          <a class="foot-link" data-nav="home" href="index.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Home</a>
-          <a class="foot-link" data-nav="kroeg" href="onze-kroeg.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Onze kroeg</a>
-          <a class="foot-link" data-nav="feesten" href="feesten.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Feesten</a>
-          <a class="foot-link" data-nav="spel" href="biljart-darten.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Biljart &amp; darten</a>
-          <a class="foot-link" data-nav="zaal" href="zaal.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Zaal</a>
-          <a class="foot-link" data-nav="fotos" href="fotos.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Foto's</a>
-          <!--als kaart--><a class="foot-link" data-nav="kaart" href="kaart.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Kaart</a><!--/als-->
-          <a class="foot-link" data-nav="contact" href="contact.html" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">Contact</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#958160">Adres</span>
-          <a class="foot-link" href="{{route}}" target="_blank" rel="noopener noreferrer" style="font-family:Newsreader,Georgia,serif;font-size:16px;border-bottom:1px solid #4B3118;align-self:start">{{bedrijf.adres.straat}}</a>
-          <p style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:15px;line-height:1.6;color:#A8977B">{{bedrijf.adres.postcode}} {{bedrijf.adres.plaats}}<!--zonder tijden--><br />Zeven dagen per week open.<!--/zonder--></p>
-          <!--als tijden--><p style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:15px;line-height:1.6;color:#A8977B">{{tijden.tekst}}</p><!--/als-->
-          <!--als bedrijf.telefoon--><a class="foot-link" href="{{tel}}" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px">{{bedrijf.telefoon}}</a><!--/als-->
-          <!--als bedrijf.email--><a class="foot-link" href="{{mailto}}" style="align-self:start;font-family:Newsreader,Georgia,serif;font-size:16px;overflow-wrap:anywhere">{{bedrijf.email}}</a><!--/als-->
+    <footer class="voet voet-mobiel" style="padding:40px 20px 28px;background:#1E1409;border-top:2px solid #3B2612;display:flex;flex-direction:column;gap:36px">
+      <img src="images/logo.png" alt="Café Tijdloos" style="height:56px;width:auto;display:block;align-self:start" />
+      <div class="voet-kol">
+        <p class="voet-kop">Adres</p>
+        <a class="foot-link" href="{{route}}" target="_blank" rel="noopener noreferrer">{{bedrijf.adres.straat}}</a>
+        <span>{{bedrijf.adres.postcode}} {{bedrijf.adres.plaats}}</span>
+        <p class="voet-kop" style="margin-top:18px">Openingstijden</p>
+        <!--zonder tijden--><span>Zeven dagen per week open.<br />Actuele tijden op Facebook.</span><!--/zonder-->
+        <!--als tijden--><span>{{tijden.tekst}}</span><!--/als-->
+      </div>
+      <div class="voet-kol">
+        <p class="voet-kop">Contact</p>
+        <!--als bedrijf.telefoon--><a class="foot-link" href="{{tel}}">{{bedrijf.telefoon}}</a><!--/als-->
+        <!--als bedrijf.email--><a class="foot-link" href="{{mailto}}" style="overflow-wrap:anywhere">{{bedrijf.email}}</a><!--/als-->
+        <p class="voet-kop" style="margin-top:18px">Volg ons</p>
+        <span><a class="foot-link" href="{{bedrijf.social.instagram}}" target="_blank" rel="noopener noreferrer">Instagram</a> · <a class="foot-link" href="{{bedrijf.social.facebook}}" target="_blank" rel="noopener noreferrer">Facebook</a></span>
+      </div>
+      <div class="voet-kol">
+        <p class="voet-kop">Snel naar</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px">
+          <div class="voet-kol">
+            <a class="foot-link" data-nav="home" href="index.html">Home</a>
+            <a class="foot-link" data-nav="kroeg" href="onze-kroeg.html">Onze kroeg</a>
+            <a class="foot-link" data-nav="feesten" href="feesten.html">Feesten</a>
+            <a class="foot-link" data-nav="spel" href="biljart-darten.html">Biljart &amp; darten</a>
+            <a class="foot-link" data-nav="zaal" href="zaal.html">Zaal</a>
+          </div>
+          <div class="voet-kol">
+            <a class="foot-link" data-nav="fotos" href="fotos.html">Foto's</a>
+            <!--als kaart--><a class="foot-link" data-nav="kaart" href="kaart.html">Kaart</a><!--/als-->
+            <a class="foot-link" data-nav="contact" href="contact.html" style="margin-bottom:14px">Contact</a>
+            <a class="foot-link" data-nav="privacy" href="privacyverklaring.html">Privacyverklaring</a>
+            <a class="foot-link" data-nav="cookies" href="cookieverklaring.html">Cookieverklaring</a>
+            <!--als cookies--><button type="button" class="foot-link foot-klein" data-cookie-instellingen>Cookie-instellingen</button><!--/als-->
+          </div>
         </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px 20px;font-family:Archivo,sans-serif;font-weight:500;font-size:13px">
-        <a class="foot-link foot-klein" data-nav="privacy" href="privacyverklaring.html">Privacyverklaring</a>
-        <a class="foot-link foot-klein" data-nav="cookies" href="cookieverklaring.html">Cookieverklaring</a>
-        <!--als cookies--><button type="button" class="foot-link foot-klein" data-cookie-instellingen>Cookie-instellingen</button><!--/als-->
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid #3B2612">
-        <p style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:13px;color:#958160">© {{jaar}} Café Tijdloos</p>
-        <div style="display:flex;align-items:center;gap:16px">
-          <a class="foot-link" href="{{bedrijf.social.instagram}}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:7px;font-family:Archivo,sans-serif;font-size:12px;font-weight:600">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>
-            {{bedrijf.social.instagramNaam}}
-          </a>
-          <a class="foot-link" href="{{bedrijf.social.facebook}}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:7px;font-family:Archivo,sans-serif;font-size:12px;font-weight:600">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 9.5V7.8c0-.8.2-1.2 1.3-1.2h1.5V3.6h-2.6c-2.9 0-4 1.6-4 4.1v1.8H8.6V13h2.1v8h3.8v-8h2.4l.4-3.5h-2.8z"></path></svg>
-            Café Tijdloos
-          </a>
-        </div>
+      <div class="voet-onder">
+        <p>© {{jaar}} · Café Tijdloos</p>
+        <p>Website door <a href="https://nextupsolutions.nl" target="_blank" rel="noopener">NextUp</a></p>
       </div>
     </footer>
 
