@@ -202,14 +202,14 @@ for (const breedte of BREEDTES.slice(0, 2)) {
     await context.close();
   }
 
-  // 2. Geen sleutel: eerlijke melding, bericht blijft staan
+  // 2. Geen sleutel: het bericht gaat via het mailprogramma, bericht blijft staan
   {
     const { context, form, verzonden } = await open("");
     await vulIn(form);
     await form.locator('button[type="submit"]').click();
     const status = form.locator("[data-bevestiging]");
     const tekst = (await status.textContent()) || "";
-    if (!/niet gekoppeld/.test(tekst)) fout(waar, `zonder sleutel geen eerlijke melding: "${tekst}"`);
+    if (!/mailprogramma/.test(tekst) || !/@/.test(tekst)) fout(waar, `zonder sleutel geen mailterugval: "${tekst}"`);
     if ((await form.locator('[name="bericht"]').inputValue()) === "") fout(waar, "zonder sleutel is het bericht gewist");
     if (verzonden() !== null) fout(waar, "zonder sleutel toch verzonden");
     await context.close();

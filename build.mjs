@@ -105,6 +105,9 @@ function bouwPagina(layout, pagina) {
     .replace("{{desktop}}", desktop)
     .replace("{{mobile}}", mobile)
     .replaceAll("{{web3forms_key}}", attr(site.web3formsKey || ""))
+    // Het mailadres voor de terugval van het formulier, gecodeerd zodat
+    // Cloudflare het niet als e-mailadres herschrijft.
+    .replaceAll("{{mail_gecodeerd}}", Buffer.from(inhoud.bedrijf.email || "").toString("base64"))
     .replaceAll("data-badge", "data-badge" + badgeData(inhoud));
 
   // De actieve pagina markeren in het menu (kopmenu, mobiel menu en footer).

@@ -172,7 +172,7 @@
 
       var sleutelVeld = formulier.querySelector('[name="access_key"]');
       if (!sleutelVeld || !sleutelVeld.value.trim()) {
-        meld(status, 'Dit formulier is nog niet gekoppeld, dus je bericht is niet verstuurd. Loop gerust binnen of stuur een bericht via Instagram of Facebook.', 'fout');
+        mailTerugval(formulier, status);
         return;
       }
 
@@ -183,6 +183,27 @@
 
       verstuur(formulier, status);
     });
+  }
+
+  /* Zonder Web3Forms-sleutel: het bericht gaat als kant-en-klare mail via het
+     mailprogramma van de bezoeker, rechtstreeks naar het café. */
+  function mailTerugval(formulier, status) {
+    var aan = '';
+    try { aan = atob(formulier.getAttribute('data-aan') || ''); } catch (e) {}
+    if (!aan) {
+      meld(status, 'Je bericht is niet verstuurd. Loop gerust binnen of stuur een bericht via Instagram of Facebook.', 'fout');
+      return;
+    }
+    function waarde(naam) {
+      var veld = formulier.querySelector('[name="' + naam + '"]');
+      if (!veld) return '';
+      if (veld.tagName === 'SELECT') return veld.options[veld.selectedIndex] ? veld.options[veld.selectedIndex].text : '';
+      return veld.value.trim();
+    }
+    var onderwerp = 'Bericht via de website' + (waarde('onderwerp') ? ': ' + waarde('onderwerp') : '');
+    var tekst = waarde('bericht') + '\n\n' + waarde('naam') + '\n' + waarde('contact');
+    window.location.href = 'mailto:' + aan + '?subject=' + encodeURIComponent(onderwerp) + '&body=' + encodeURIComponent(tekst);
+    meld(status, 'Je mailprogramma opent met je bericht erin. Druk daar op versturen. Opent er niets? Mail dan naar ' + aan + '.', 'ok');
   }
 
   function verstuur(formulier, status) {
