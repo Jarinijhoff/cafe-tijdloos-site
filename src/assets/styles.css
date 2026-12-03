@@ -432,3 +432,28 @@ button.foot-link {
 /* Desktopkop: adres verbergen als het niet op een regel past (zie site.js). */
 .kop-krap .kop-adres { display: none; }
 .kop-krapper .badge-sluit { display: none; }
+
+/* Homepage desktop: de kop ligt doorzichtig over de hero, met een zacht
+   donker verloop erachter zodat logo en menu leesbaar blijven. Na een stukje
+   scrollen wordt de kop weer effen (klasse kop-vast, zie site.js). */
+[data-view="desktop"]:has(.hero-home) > header {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  transition: background-color .35s ease, border-color .35s ease;
+}
+[data-view="desktop"]:has(.hero-home) > header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 170px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #100B06D9 0%, #100B0699 45%, #100B0600 100%);
+  transition: opacity .35s ease;
+}
+[data-view="desktop"]:has(.hero-home) > header.kop-vast {
+  background: #1E1409 !important;
+  border-bottom-color: #3B2612 !important;
+}
+[data-view="desktop"]:has(.hero-home) > header.kop-vast::before { opacity: 0; }
+[data-view="desktop"] .hero-home { margin-top: -82px; min-height: 100svh !important; }

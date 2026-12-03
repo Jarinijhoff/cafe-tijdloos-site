@@ -348,6 +348,13 @@
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pasKopAan);
 
+  /* Homepage: doorzichtige kop over de hero, effen zodra je gaat scrollen. */
+  if (kop && document.querySelector('.hero-home')) {
+    var kopVast = function () { kop.classList.toggle('kop-vast', window.scrollY > 40); };
+    kopVast();
+    window.addEventListener('scroll', kopVast, { passive: true });
+  }
+
   /* ------------------------------------------------------------------
      Klok in het logo: één keer de tijd van nu instellen, CSS doet de rest.
      Een negatieve animation-delay laat de animatie "al zo lang" lopen, dus
