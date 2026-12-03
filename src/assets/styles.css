@@ -428,3 +428,7 @@ button.foot-link {
   .feest-naam { font-size: 22px; }
   .feest-wanneer { font-size: 10px; }
 }
+
+/* Desktopkop: adres verbergen als het niet op een regel past (zie site.js). */
+.kop-krap .kop-adres { display: none; }
+.kop-krapper .badge-sluit { display: none; }

@@ -325,8 +325,28 @@
       } catch (e) { /* vaste tekst laten staan */ }
     });
   }
-  werkBadgesBij();
-  setInterval(werkBadgesBij, 60000);
+  /* Desktopkop: het adres valt weg als menu, adres en badge samen niet op
+     een regel passen (de badgetekst wisselt in lengte). */
+  var kop = document.querySelector('[data-view="desktop"] header');
+  var kopWacht = false;
+  function pasKopAan() {
+    if (!kop || !kop.offsetHeight) return;
+    kop.classList.remove('kop-krap', 'kop-krapper');
+    var eerste = kop.firstElementChild, laatste = kop.lastElementChild;
+    function breektOm() { return laatste.offsetTop > eerste.offsetTop + eerste.offsetHeight / 2; }
+    /* Eerst het adres weg, en als het dan nog niet past ook "sluit om ..." */
+    if (breektOm()) kop.classList.add('kop-krap');
+    if (breektOm()) kop.classList.add('kop-krapper');
+  }
+  function bijwerken() { werkBadgesBij(); pasKopAan(); }
+  bijwerken();
+  setInterval(bijwerken, 60000);
+  window.addEventListener('resize', function () {
+    if (kopWacht) return;
+    kopWacht = true;
+    requestAnimationFrame(function () { kopWacht = false; pasKopAan(); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pasKopAan);
 
   /* ------------------------------------------------------------------
      Klok in het logo: één keer de tijd van nu instellen, CSS doet de rest.
