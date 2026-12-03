@@ -517,3 +517,10 @@ button.foot-link {
 .knop-goud:hover {
   background: linear-gradient(180deg, #FFEAAE 0%, #F4CD62 38%, #E3B23A 70%, #CC9726 100%) !important;
 }
+
+/* Openingsbadge in de kop: zelfde metallic goud als de knoppen.
+   (Niet op het badge-attribuut selecteren: de build vult dat overal aan.) */
+[data-openingstijden] {
+  background: linear-gradient(180deg, #FAE08E 0%, #EDC04A 38%, #D9A42A 70%, #C08A1C 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 210, 0.75), inset 0 -2px 0 rgba(110, 70, 8, 0.35);
+}
