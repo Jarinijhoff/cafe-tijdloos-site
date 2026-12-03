@@ -177,6 +177,9 @@ button[type="submit"][disabled] { cursor: progress !important; opacity: 0.7; }
   color: #F1E8D6;
 }
 .tijd-rij span:last-child { color: #9FC9B7; white-space: nowrap; }
+/* Op een lichte (beige) achtergrond */
+.tijden-licht .tijd-rij { color: #1E1409; border-bottom-color: #D8C9AC; }
+.tijden-licht .tijd-rij span:last-child { color: #6B5535; }
 
 /* ---------------------------------------------------------------
    Lopende tekst: privacyverklaring en cookieverklaring
