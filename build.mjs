@@ -20,7 +20,7 @@ import { createHash } from "node:crypto";
 import { extname, join, parse } from "node:path";
 import sharp from "sharp";
 import { badgeData, leesInhoud, vulIn } from "./lib/inhoud.mjs";
-import { manifest, OG_BEELD, schoneLinks, seoHead, sitemap } from "./lib/seo.mjs";
+import { llms, manifest, OG_BEELD, schoneLinks, seoHead, sitemap, vragenHtml } from "./lib/seo.mjs";
 import { KLOK_DEFS, klokLogo } from "./lib/klok.mjs";
 
 const SRC = "src";
@@ -32,6 +32,7 @@ const site = JSON.parse(readFileSync(join(SRC, "site.json"), "utf8"));
 if (process.env.SITE_URL) site.url = process.env.SITE_URL;
 if (process.env.INDEXEREN) site.indexeren = process.env.INDEXEREN === "1";
 const inhoud = leesInhoud(process.env.INHOUD || SRC, site);
+inhoud.vragen = { desktop: vragenHtml(inhoud, false), mobiel: vragenHtml(inhoud, true) };
 
 // Op GitHub Pages staat de site in een submap (/cafe-tijdloos-site/). De
 // workflow geeft die mee; lokaal en op een eigen domein is het "/".
@@ -280,6 +281,13 @@ function headers() {
     "  Content-Security-Policy: " + CSP + "; frame-ancestors 'none'",
   ];
   if (!site.indexeren) regels.push("  X-Robots-Tag: noindex, nofollow");
+  // Dezelfde build draait ook op de preview- en pages.dev-adressen. Die mogen
+  // niet in Google naast het echte domein komen te staan.
+  if (site.indexeren && site.url) {
+    for (const host of ["https://cafe-tijdloos.nextupsolutions.nl/*", "https://:project.pages.dev/*", "https://:version.:project.pages.dev/*"]) {
+      regels.push("", host, "  X-Robots-Tag: noindex");
+    }
+  }
   regels.push(
     "",
     "/fonts/*",
@@ -354,11 +362,17 @@ for (const bestand of readdirSync(join(SRC, "pages")).filter((n) => n.endsWith("
   paginas.push(bestand);
 }
 
-const sitemapXml = sitemap(paginas.filter((p) => p !== "404.html"), site);
+// Foto's per pagina voor de sitemap (Google Afbeeldingen), zonder logo en iconen.
+const beelden = Object.fromEntries(paginas.map((p) => [p, [...new Set(
+  [...readFileSync(join(UIT, p), "utf8").matchAll(/<img [^>]*src="(images\/[\w-]+\.webp)"/g)].map((m) => m[1]),
+)].filter((b) => !/logo/.test(b))]));
+const sitemapXml = sitemap(paginas.filter((p) => p !== "404.html"), site, beelden);
 if (sitemapXml) writeFileSync(join(UIT, "sitemap.xml"), sitemapXml);
 writeFileSync(join(UIT, "site.webmanifest"), manifest(inhoud.bedrijf));
 
 writeFileSync(join(UIT, "_headers"), headers());
 writeFileSync(join(UIT, "robots.txt"), robots());
+const llmsTxt = llms(paginas.filter((p) => p !== "404.html"), inhoud, (b) => leesPagina(b).meta);
+if (llmsTxt) writeFileSync(join(UIT, "llms.txt"), llmsTxt);
 
 console.log(`${UIT}/ klaar: ${paginas.length} pagina's (${paginas.join(", ")})${site.indexeren ? "" : ", noindex"}`);

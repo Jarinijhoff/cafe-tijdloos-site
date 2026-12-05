@@ -541,3 +541,15 @@ button.foot-link {
 
 /* Mobiele footer: onder elkaar, Snel naar in twee kolommen */
 .voet-mobiel .voet-onder { flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 22px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+
+/* Veelgestelde vragen (contactpagina) */
+.vraag { border-bottom: 1px solid #D8C9AC; }
+.vraag:first-child { border-top: 1px solid #D8C9AC; }
+.vraag summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-family: Bitter, Georgia, serif; font-size: 20px; font-weight: 700; line-height: 1.3; color: #1E1409; }
+.vraag summary::-webkit-details-marker { display: none; }
+.vraag summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid #7D5F27; border-bottom: 2px solid #7D5F27; transform: rotate(45deg); margin: -5px 4px 0 0; transition: transform .2s, margin .2s; }
+.vraag[open] summary::after { transform: rotate(-135deg); margin-top: 5px; }
+.vraag summary:hover { color: #1F4B3F; }
+.vraag p { margin: 0; padding: 0 0 22px; max-width: 64ch; font-family: Archivo, sans-serif; font-size: 17px; font-weight: 500; line-height: 1.65; color: #3B2A16; }
+.vraag-mobiel summary { font-size: 17px; padding: 16px 0; }
+.vraag-mobiel p { font-size: 15px; padding-bottom: 18px; }

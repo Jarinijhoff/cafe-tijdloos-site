@@ -364,11 +364,16 @@ for (const breedte of BREEDTES.slice(0, 2)) {
   {
     const sitemap = readFileSync(join(map, "sitemap.xml"), "utf8");
     const locs = sitemap.match(/<loc>/g)?.length || 0;
+    if (!sitemap.includes("<image:loc>")) fout("voorbeeld sitemap", "geen foto's in de sitemap");
+    if (!readFileSync(join(map, "llms.txt"), "utf8").includes("## Veelgestelde vragen")) fout("voorbeeld llms.txt", "vragen ontbreken");
+    const contactLd = JSON.parse(readFileSync(join(map, "contact.html"), "utf8").match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    if (!contactLd.some((n) => n["@type"] === "FAQPage" && n.mainEntity.length >= 5)) fout("voorbeeld json-ld", "FAQPage ontbreekt op contact");
     if (locs !== 10 || sitemap.includes("404")) fout("voorbeeld sitemap", `${locs} adressen (verwacht 10, zonder 404)`);
     if (!readFileSync(join(map, "robots.txt"), "utf8").includes("Sitemap: https://www.voorbeeld.invalid/sitemap.xml")) fout("voorbeeld robots", "sitemapregel ontbreekt");
     const index = readFileSync(join(map, "index.html"), "utf8");
-    const ld = JSON.parse(index.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-    if (ld.telephone !== "0165 000000" || ld.openingHoursSpecification?.length !== 6 || ld.url !== "https://www.voorbeeld.invalid/") fout("voorbeeld json-ld", JSON.stringify(ld).slice(0, 200));
+    const graaf = JSON.parse(index.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"] || [];
+    const ld = graaf.find((n) => n["@type"] === "BarOrPub") || {};
+    if (ld.telephone !== "+31165000000" || ld.openingHoursSpecification?.length !== 6 || ld.url !== "https://www.voorbeeld.invalid/") fout("voorbeeld json-ld", JSON.stringify(ld).slice(0, 200));
   }
 
   // Feesten: vaste lijst, en losse feesten verdwijnen na hun datum (VANDAAG=2026-10-01)

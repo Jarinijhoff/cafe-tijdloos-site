@@ -5,6 +5,12 @@
     "postcode": "4731 HH",
     "plaats": "Oudenbosch"
   },
+  "geo": {
+    "lat": 51.5858472,
+    "lng": 4.5250572,
+    "gemeente": "Halderberge",
+    "provincie": "Noord-Brabant"
+  },
   "telefoon": "06 8339 1566",
   "email": "ricksuijkerbuijk@icloud.com",
   "kvk": "97407364",
