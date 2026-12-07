@@ -315,8 +315,8 @@ const CSP = [
   "img-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "script-src 'self'",
-  "connect-src 'self' https://api.web3forms.com",
+  site.cfAnalytics ? "script-src 'self' https://static.cloudflareinsights.com" : "script-src 'self'",
+  "connect-src 'self' https://api.web3forms.com" + (site.cfAnalytics ? " https://cloudflareinsights.com" : ""),
   "form-action 'self' https://api.web3forms.com",
   "base-uri 'self'",
   "object-src 'none'",
@@ -340,6 +340,11 @@ const css = ["fonts.css", "styles.css"]
   .join("\n");
 const layout = readFileSync(join(SRC, "layout.html"), "utf8")
   .replace("{{csp}}", CSP)
+  // Bezoekers tellen met Cloudflare Web Analytics: zonder cookies, alleen in
+  // een deploy-build (UIT gezet). De lokale dist/ van dev en tests telt niet mee.
+  .replace("</body>", () => (site.cfAnalytics && site.indexeren && UIT !== "dist" && !process.env.SITE_URL
+    ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.cfAnalytics}"}'></script>\n`
+    : "") + "</body>")
   .replace('<link rel="stylesheet" href="fonts.css" />\n<link rel="stylesheet" href="styles.css" />', () => `<style>\n${css}</style>`);
 // Elk logo krijgt een klok met wijzers die de echte tijd aanwijzen (lib/klok.mjs).
 // Ook een pagina mag het logo tonen (zoals de 404); ook dat wordt een klok.
