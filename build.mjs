@@ -33,6 +33,9 @@ const site = JSON.parse(readFileSync(join(SRC, "site.json"), "utf8"));
 if (process.env.SITE_URL) site.url = process.env.SITE_URL;
 if (process.env.INDEXEREN) site.indexeren = process.env.INDEXEREN === "1";
 const inhoud = leesInhoud(process.env.INHOUD || SRC, site);
+// Voor de privacyverklaring: gaat het formulier via Web3Forms of via het
+// mailprogramma van de bezoeker (geen sleutel)?
+inhoud.web3forms = site.web3formsKey ? "ja" : "";
 inhoud.vragen = { desktop: vragenHtml(inhoud, false), mobiel: vragenHtml(inhoud, true) };
 
 // Op GitHub Pages staat de site in een submap (/cafe-tijdloos-site/). De

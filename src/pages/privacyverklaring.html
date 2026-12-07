@@ -9,7 +9,7 @@ nav: privacy
           <p>Deze website is van {{bedrijf.naam}}, {{bedrijf.adres.straat}}, {{bedrijf.adres.postcode}} {{bedrijf.adres.plaats}}. Wij zijn verantwoordelijk voor wat er met de gegevens uit deze verklaring gebeurt.</p>
           <ul>
             <li>Onderneming: <!--als juridisch.juridischeNaam-->{{juridisch.juridischeNaam}}<!--/als--><!--zonder juridisch.juridischeNaam--><mark class="aanleveren">[[AANLEVEREN: juridische naam van de onderneming]]</mark><!--/zonder--></li>
-            <li>KvK-nummer: <!--als bedrijf.kvk-->{{bedrijf.kvk}}<!--/als--><!--zonder bedrijf.kvk--><mark class="aanleveren">[[AANLEVEREN: KvK-nummer]]</mark><!--/zonder--></li>
+            <li>KvK-nummer: <!--als bedrijf.kvk-->{{bedrijf.kvk}}<!--/als--><!--zonder bedrijf.kvk--><mark class="aanleveren">[[AANLEVEREN: KvK-nummer]]</mark><!--/zonder--></li><!--als bedrijf.btw--><li>Btw-identificatienummer: {{bedrijf.btw}}</li><!--/als-->
             <li>E-mail: <!--als bedrijf.email--><a href="{{mailto}}">{{bedrijf.email}}</a><!--/als--><!--zonder bedrijf.email--><mark class="aanleveren">[[AANLEVEREN: e-mailadres voor privacyvragen]]</mark><!--/zonder--></li>
             <!--als bedrijf.telefoon--><li>Telefoon: <a href="{{tel}}">{{bedrijf.telefoon}}</a></li><!--/als-->
           </ul>
@@ -23,11 +23,11 @@ nav: privacy
           <p>Via het formulier stuur je ons je naam, je e-mailadres of telefoonnummer, het onderwerp en je bericht. Die gegevens gebruiken we alleen om op je bericht te reageren.</p>
           <p>Gaat je bericht over het huren van de zaal of een andere afspraak, dan gebruiken we je gegevens om die afspraak voor te bereiden (artikel 6 lid 1 sub b AVG). Bij andere vragen is het ons gerechtvaardigd belang om je te kunnen antwoorden (artikel 6 lid 1 sub f AVG).</p>
           <p>Bewaartermijn: <!--als juridisch.bewaartermijn-->we bewaren je bericht {{juridisch.bewaartermijn}}.<!--/als--><!--zonder juridisch.bewaartermijn--><mark class="aanleveren">[[AANLEVEREN: hoe lang berichten bewaard worden]]</mark><!--/zonder--></p>
-          <p>Het formulier wordt verstuurd via Web3Forms. Die dienst stuurt je bericht als e-mail naar ons door. Volgens Web3Forms zelf bewaren zij de inzendingen niet en verwijderen ze hun serverlogs, waarin persoonsgegevens kunnen staan, elke twee maanden. Web3Forms hoort bij Web3Creative in India en gebruikt servers in de Verenigde Staten. Je bericht gaat daardoor via een land buiten de Europese Unie.</p>
+          <!--als web3forms--><p>Het formulier wordt verstuurd via Web3Forms. Die dienst stuurt je bericht als e-mail naar ons door. Volgens Web3Forms zelf bewaren zij de inzendingen niet en verwijderen ze hun serverlogs, waarin persoonsgegevens kunnen staan, elke twee maanden. Web3Forms hoort bij Web3Creative in India en gebruikt servers in de Verenigde Staten. Je bericht gaat daardoor via een land buiten de Europese Unie.</p><!--/als--><!--zonder web3forms--><p>Verstuur je het formulier, dan opent je eigen mailprogramma met je bericht erin. Je stuurt het zelf naar ons e-mailadres. Er zit geen andere dienst tussen.</p><!--/zonder-->
           <p>Stuur je ons liever een bericht via Instagram of Facebook, dan gebruiken we dat ook alleen om te antwoorden. Voor die berichten geldt daarnaast het privacybeleid van Meta.</p>
 
           <h2>Met wie we gegevens delen</h2>
-          <p>We verkopen je gegevens niet en geven ze niet aan anderen. Alleen de dienstverleners hierboven verwerken ze, omdat dat nodig is om de website en het formulier te laten werken. Daarnaast geven we gegevens alleen door als de wet ons daartoe verplicht.</p>
+          <p>We verkopen je gegevens niet en geven ze niet aan anderen. Alleen de dienstverleners hierboven verwerken ze, omdat dat nodig is om de website<!--als web3forms--> en het formulier<!--/als--> te laten werken. Daarnaast geven we gegevens alleen door als de wet ons daartoe verplicht.</p>
 
           <h2>Links naar andere websites</h2>
           <p>Op deze website staan links naar Instagram, Facebook, Google Maps en BN DeStem. Pas als je zo'n link aanklikt, ga je naar die website. Daar geldt het privacybeleid van die partij.</p>
