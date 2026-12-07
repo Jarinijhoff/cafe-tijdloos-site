@@ -16,6 +16,7 @@
 // het omzetten van de afbeeldingen naar WebP.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { extname, join, parse } from "node:path";
 import sharp from "sharp";
@@ -366,12 +367,30 @@ for (const bestand of readdirSync(join(SRC, "pages")).filter((n) => n.endsWith("
 const beelden = Object.fromEntries(paginas.map((p) => [p, [...new Set(
   [...readFileSync(join(UIT, p), "utf8").matchAll(/<img [^>]*src="(images\/[\w-]+\.webp)"/g)].map((m) => m[1]),
 )].filter((b) => !/logo/.test(b))]));
-const sitemapXml = sitemap(paginas.filter((p) => p !== "404.html"), site, beelden);
+// Laatste wijziging per pagina: de datum van de laatste commit van het
+// paginabestand. Niet gecommit of geen git: geen lastmod (liever niets dan onzin).
+const gewijzigd = Object.fromEntries(paginas.map((p) => {
+  try {
+    const bron = join(SRC, "pages", p);
+    const vuil = execFileSync("git", ["status", "--porcelain", "--", bron], { encoding: "utf8" }).trim();
+    const datum = vuil ? "" : execFileSync("git", ["log", "-1", "--format=%cs", "--", bron], { encoding: "utf8" }).trim();
+    return [p, datum];
+  } catch {
+    return [p, ""];
+  }
+}));
+const sitemapXml = sitemap(paginas.filter((p) => p !== "404.html"), site, beelden, gewijzigd);
 if (sitemapXml) writeFileSync(join(UIT, "sitemap.xml"), sitemapXml);
 writeFileSync(join(UIT, "site.webmanifest"), manifest(inhoud.bedrijf));
 
 writeFileSync(join(UIT, "_headers"), headers());
 writeFileSync(join(UIT, "robots.txt"), robots());
+// IndexNow (Bing, Yandex, Seznam): een vaste sleutel, afgeleid van het domein,
+// als tekstbestand in de root. Zie scripts/indexnow.mjs voor het aanmelden.
+if (site.url && site.indexeren) {
+  const sleutel = createHash("sha256").update(`${site.url}#indexnow`).digest("hex").slice(0, 32);
+  writeFileSync(join(UIT, `${sleutel}.txt`), sleutel);
+}
 const llmsTxt = llms(paginas.filter((p) => p !== "404.html"), inhoud, (b) => leesPagina(b).meta);
 if (llmsTxt) writeFileSync(join(UIT, "llms.txt"), llmsTxt);
 
